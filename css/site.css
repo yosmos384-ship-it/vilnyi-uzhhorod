@@ -977,6 +977,8 @@ dialog.is-closing { animation: sheetOut .2s ease-in forwards; }
 .hs-dot[aria-current="true"] i::after { transform: scaleX(1); }
 .hs.is-auto .hs-dot[aria-current="true"] i::after { animation: hs-prog var(--dur, 7s) linear forwards; }
 .hs.is-held .hs-dot[aria-current="true"] i::after { animation-play-state: paused; }
+/* v0.16.1: under the 3D walkthrough / GT VILNYI / 360° overlay the hero animations stop (the phone's compositor and main thread go to the game) */
+.hs.is-covered, .hs.is-covered *, html.walk-open .hero-img { animation-play-state: paused !important; }
 @keyframes hs-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hs-dot.d3 { gap: 6px; }
 .hs-dot.d3 b { font-size: 10px; font-weight: 600; letter-spacing: .12em; color: rgba(243, 237, 225, .65); }

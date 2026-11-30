@@ -189,6 +189,11 @@ function init() {
   stage.addEventListener('touchcancel', touchEnd, { passive: true });
   new IntersectionObserver(es => { const e = es[es.length - 1]; hold('offscreen', !(e.isIntersecting && e.intersectionRatio >= 0.3)); lights.visible(e.isIntersecting); }, { threshold: [0, 0.3, 0.6] }).observe(stage);
   document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+  // v0.16.1: the 3D walkthrough / GT VILNYI covers the page — no slide changes, Ken Burns or twinkle canvas underneath it
+  // (they kept decoding photos and drawing every frame on the phone's main thread while the game loaded and ran)
+  { const H = document.documentElement, cover = () => H.classList.contains('walk-open') || H.classList.contains('pano-open');
+    let was = false; new MutationObserver(() => { const c = cover(); if (c === was) return; was = c; hold('cover', c); lights.visible(!c); stage.classList.toggle('is-covered', c); })
+      .observe(H, { attributes: true, attributeFilter: ['class'] }); }
 
   // ---------- swipe (phones) and keyboard ----------
   let sw = null;

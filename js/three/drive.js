@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import * as DATA from '../data.js';
 import { createRadio } from './radio.js';
+import { warmList, collect as warmCollect } from './warm.js';   // v0.16.1
 import { createCarAudio } from './car-audio.js';
 import { newDamage, addImpact, damageMods, damageLevel, applyDamage, createCarFx, DAMAGE_LEVELS } from './car-damage.js';
 
@@ -665,6 +666,7 @@ export const driveMixin = {
       }
       if (side === 0) await this._doorSwing(car, 0, 1, 300);
       await this._fade(true);
+      if (this._aptLater) await this._ensureInterior();                   // v0.16.1: GT start — the tour flat, behind the fade
       Object.assign(rec, { x: ctl.x, y: ctl.y, z: ctl.z, yaw: ctl.yaw, pitch: ctl.pitch, roll: 0 });
       if (rec.dmg && rec.dmg.dead) rec.hazard = true;
       this._radioStop(); this._carSoundsStop();
@@ -976,7 +978,8 @@ export const driveMixin = {
     D.cabinP = import('./car-interior.js').then(m => {
       D.cabinP = null; if (this.drive !== D || car.cabin) return;
       const t0 = performance.now(), cab = m.attachCabin(car, { quality: q, renderer: this.renderer }); cab.active = true;
-      try { if (this.renderer.compile) this.renderer.compile(cab.group, this.camera, this.scene); } catch { /* compiled on first draw */ }
+      // v0.16.1: compiled by the walkthrough's warm watcher in the variant of the current frame (the old compile() here built
+      // the screen variant, while the gfx frame draws the cabin into its HDR target — a second compile of every cabin material)
       D.fpf = null; D.cabinMs = Math.round(performance.now() - t0); D.cabinQ = q;
       this._emitDrive('drive:cabin', { car: D.rec, quality: q, ms: D.cabinMs });
     }).catch(e => { console.warn('[drive] cabin', e); D.cabinP = null; D.cabinFail = (D.cabinFail || 0) + 1; if (D.cabinFail > 2) this._cabinOff = true; });   // off for this visit only
@@ -1013,7 +1016,13 @@ export const driveMixin = {
   },
   _gfxGet() {
     if (this._gfxErr) return null;
-    if (this._gfx) { if (!this._gfxSun && this.env && this.env.sun) this._gfxAttach(); return this._gfx; }
+    if (this._gfx) {
+      // v0.16.1: until every material of the world has its gfx variant (HDR target + sun shadows) compiled in small slices
+      // (js/three/warm.js), the car keeps the plain picture — the first gfx frame used to compile them all at once
+      if (!this._gfxWarmed) { this._gfxWarm(); return null; }
+      if (!this._gfxSun && this.env && this.env.sun) this._gfxAttach();
+      return this._gfx;
+    }
     if (!this._gfxP) this._gfxP = Promise.all([import('./gfx.js'), import('./car-models.js').catch(() => null)]).then(([m, cm]) => {
       if (this.disposed) return;
       this._gfxCarMats = cm && cm.carMaterials ? cm.carMaterials : null;
@@ -1023,6 +1032,37 @@ export const driveMixin = {
       this._gfx.setMode(this.envMode);
     }).catch(e => { console.warn('[drive] gfx.js unavailable — plain rendering', e); this._gfxErr = true; });
     return null;
+  },
+  _gfxWarm() {
+    if (this._gfxWarmP || !this._gfx) return this._gfxWarmP || Promise.resolve(false);
+    const g = this._gfx, sun = this.env && this.env.sun, R = this.renderer, t0 = performance.now();
+    if (this._warmer) this._warmer.pause(true);
+    this._gfxWarmP = (async () => {
+      let r = null;
+      try {
+        this._gfxCasters(); this._gfxCastT = performance.now();                              // receive / cast flags first (part of the variant)
+        // the scene, plus what only the gfx frame draws: nothing extra (post passes are tiny programs compiled on first use)
+        for (let pass = 0; pass < 3; pass++) {                                               // what streamed in meanwhile gets its own pass
+          const list = warmCollect(this.scene).filter(o => !o.userData._gfxW); list.forEach(o => { o.userData._gfxW = 1; });
+          if (!list.length) break;
+          const q = await warmList(R, this.scene, this.camera, list, { state: () => g.driveState(sun), slice: this._isTouch ? 24 : 40, cancelled: () => this.disposed || !this.drive || this._gfx !== g });
+          r = r ? { ...q, programs: r.programs + q.programs, objects: r.objects + q.objects, slices: r.slices + q.slices } : q;
+        }
+        if (this.disposed || !this.drive || this._gfx !== g) { this._gfxWarmP = null; return false; }      // left the car: next entry warms again (compiled programs stay)
+        this._gfxWarmed = true; this._gfxWarmInfo = { ...(r || {}), ms: Math.round(performance.now() - t0) };
+        return true;
+      } catch (e) { console.warn('[drive] gfx warm-up', e); this._gfxWarmed = true; return true; }
+      finally { if (this._warmer) { this._warmer.adopt(); this._warmer.pause(false); } }
+    })();
+    return this._gfxWarmP;
+  },
+  /** GT start (veil still up): load gfx.js and wait for its warm-up, so the first picture is already the final one */
+  async _gfxReadyWarm(capMs = 60000) {
+    const t0 = performance.now();
+    while (!this._gfx && !this._gfxErr && !this.disposed && this.drive && performance.now() - t0 < 15000) { this._gfxGet(); await this._sleep(50); }
+    if (!this._gfx || this.disposed) return false;
+    const p = this._gfxWarm();
+    return Promise.race([p, new Promise(r => setTimeout(() => r(false), capMs))]);
   },
   _gfxAttach() {
     const g = this._gfx, sun = this.env && this.env.sun; if (!g || !sun) return;
@@ -1036,15 +1076,17 @@ export const driveMixin = {
       return out.set(D.ctl.x - Math.sin(D.ctl.yaw) * k, D.ctl.y, D.ctl.z - Math.cos(D.ctl.yaw) * k); });
   },
   _gfxOff() {
+    this._gfxWarmed = false; this._gfxWarmP = null;          // v0.16.1: the next car entry warms what streamed in meanwhile
     if (this._gfx) { try { this._gfx.detachSun(); this._gfx.detachProbe(); this._gfx.reset(); } catch (e) { console.warn(e); } }
     if (this._gfxSun) { try { if (this.env && this.env.setPhysical) this.env.setPhysical(false); } catch (e) { console.warn(e); } }
     this._gfxSun = null;
   },
   // shadow flags for everything that streams into the scene (city chunks, traffic, people): receive on all lit opaque meshes,
   // cast on the ones taller than 0.35 m (kerbs, road decals and markings do not cast)
-  _gfxCasters() {
-    const sz = new THREE.Vector3();
-    this.scene.traverse(o => {
+  _gfxCasters() { this.scene.traverse(o => this._gfxCastOne(o)); },
+  _gfxCastOne(o) {
+    const sz = this._castSz || (this._castSz = new THREE.Vector3());
+    {
       if (!o.isMesh || o.userData._gfxC) return;
       o.userData._gfxC = 1;
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
@@ -1054,7 +1096,7 @@ export const driveMixin = {
       if (!gm.boundingBox) gm.computeBoundingBox();
       gm.boundingBox.getSize(sz);
       if (sz.y > 0.35 || o.isSkinnedMesh || o.isInstancedMesh) o.castShadow = true;
-    });
+    }
   },
   // ======================= V25 (v0.11): the car never gets stuck =======================
   // Watchdog, every frame while driving: (1) the driver asks to go but its moves are refused and it has not got 0.5 m further for 1 s, or the controller
@@ -1285,8 +1327,21 @@ export const driveMixin = {
     } catch (e) { console.warn('[drive] mirrors', e); D.mirror = null; }
   },
   _mirrorRender(D = this.drive, force = false, render = null) {
-    const M = D && D.mirror; if (!M || !D.car.cockpit) return;
+    const M = D && D.mirror; if (!M || !D.car.cockpit || this._gtBoot) return;      // v0.16.1: nothing drawn behind the GT veil
     if (!force && (D.view !== 'fp' || (M.n++ % M.every) !== 0)) return;
+    // v0.16.1: while gfx.js draws the scene into its linear HDR target, the mirror renders into the same kind of target (same
+    // shader variants; the mirror glass is then tone-mapped once, with the screen) — the V11 display-encoded target is kept for
+    // the plain picture (tier low / outside gfx), where IT is the screen's variant
+    if (this._gfx && this._gfxWarmed && !this._gfxSun) return;   // warmed, attached by this frame's _renderFrame (after this update): next frame
+    const lin = !!(this._gfx && this._gfxSun && this._gfx.post);
+    if (lin !== !!M.lin) {
+      try {
+        const old = M.rt, w = old.width, h = old.height;
+        const rt = lin ? new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: true, generateMipmaps: false }) : new THREE.WebGLRenderTarget(w, h, { depthBuffer: true, generateMipmaps: false });
+        if (!lin) { rt.texture.colorSpace = THREE.SRGBColorSpace; rt.texture.internalFormat = 'RGBA8'; rt.isXRRenderTarget = true; rt.texture.userData.displayEncoded = true; }
+        M.rt = rt; M.lin = lin; D.car.cockpit.setMirrorMap(rt.texture); old.dispose();
+      } catch (e) { console.warn('[drive] mirror target', e); }
+    }
     const r = this.renderer, g = D.car.group, ck = D.car.cockpit;
     M.cam.position.copy(ck.mirrorPose.pos); g.localToWorld(M.cam.position);
     M.cam.rotation.set(0, D.ctl.yaw, 0, 'YXZ'); M.cam.updateMatrixWorld(true);   // a camera looks down its −z: with the car's yaw that is straight back

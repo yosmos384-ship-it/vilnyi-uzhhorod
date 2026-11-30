@@ -15,6 +15,7 @@ import {
 import { I18N } from '../i18n.js';
 import { driveMixin } from './drive.js';
 import { createDynRes, ratioCap } from './dynres.js';   // V11: adaptive resolution
+import { warmList, collect as warmCollect, createWatcher } from './warm.js';   // v0.16.1: shader warm-up in slices
 import { gameMixin } from './drive-game.js';   // V9: people + police + notice around the drive (the game layer)   // V6: entering cars, vehicle physics, driving HUD (mixed into Walkthrough at the end of this file)
 
 // RADIUS 0.24 (was 0.28): apartment.js keeps 0.27 m free around every piece it places and proves its flats walkable
@@ -987,8 +988,16 @@ export class Walkthrough {
   // so the next frame does not compile them synchronously (a 0.5–3 s freeze on phones). Without the extension: no-op.
   async _bgCompile(obj) {
     if (!obj || !this.renderer.compileAsync) return;
+    if (this._gtBoot) return;                                 // v0.16.1: GT start — compiled once, in the drive variant (drive.js _gfxWarm)
     if (this._par == null) { try { this._par = !!this.renderer.getContext().getExtension('KHR_parallel_shader_compile'); } catch { this._par = false; } }
-    if (!this._par) return;
+    if (!this._par) {
+      // v0.16.1: no parallel compile (iOS Safari): link the group's programs in ~25 ms slices while it is hidden, instead of all
+      // at once in the frame it first shows up in
+      const v = obj.visible; obj.visible = false;
+      try { await warmList(this.renderer, this.scene, this.camera, warmCollect(obj), { slice: 25, par: false, cancelled: () => this.disposed }); } catch { /* render compiles */ }
+      if (!this.disposed) obj.visible = v;
+      return;
+    }
     const v = obj.visible; obj.visible = false;
     try { await Promise.race([this.renderer.compileAsync(obj, this.camera, this.scene), new Promise(r => setTimeout(r, 8000))]); } catch { /* render compiles */ }
     if (!this.disposed) obj.visible = v;
@@ -1002,6 +1011,7 @@ export class Walkthrough {
   async _firstFrame() {
     this._reconcileGhosts();
     this._syncCamera();
+    if (this._gtBoot) return;                                 // v0.16.1: GT start draws nothing until the car is ready (page veil up)
     // With KHR_parallel_shader_compile the programs link in the background (the still keeps animating); without it
     // a plain render compiles only what the camera sees, which is less work than compiling the whole apartment.
     let par = false; try { par = !!this.renderer.getContext().getExtension('KHR_parallel_shader_compile'); } catch { /* */ }
@@ -1034,8 +1044,15 @@ export class Walkthrough {
     const unit = unitById(unitId) || this.unit || UNITS.find(u => u.walk && u.building === DEFAULT_SEL.b && u.floor === DEFAULT_SEL.f) || UNITS.find(u => u.walk) || UNITS[0];
     if (!unit) throw new Error('[walk] no units in data.js');
     const gt = start === 'gt'; if (gt) start = 'outside';             // V18: GT VILNYI — the game starts in a car in the city (see _gtStart)
+    this._gtBoot = gt;                                                // v0.16.1: no frames (and no screen-variant compiles) behind the page veil
     if (!['apartment', 'balcony', 'corridor', 'lobby', 'parking', 'entrance', 'outside'].includes(start)) start = 'apartment';
-    if (unit !== this.unit || !this.apt) {
+    if (gt && unit !== this.unit && !this.apt) {
+      // v0.16.1: GT VILNYI starts in a car in the city — the tour flat (≈ 1 s of main-thread work on a phone, its generated
+      // textures and ≈ 40 shader programs) is built when the visitor first gets out of the car (_ensureInterior); the tower
+      // floor + car park stay in the start (the car can drive down the ramps)
+      this.unit = unit; this.bId = unit.building; this._aptLater = true;
+      this._hideUnitCard();
+    } else if (unit !== this.unit || !this.apt) {
       this.unit = unit; this.bId = unit.building;
       this._hideUnitCard();
       await this._texReady(); mark('textures');
@@ -1072,7 +1089,7 @@ export class Walkthrough {
     this._showLoading(false);
     this._streamWorld();
     this.canvas.focus({ preventScroll: true });
-    if (gt) { let ok = false; try { ok = await this._gtStart(); } catch (e) { console.warn('[walk] GT VILNYI start', e); } if (!ok) console.warn('[walk] GT VILNYI: no car could be placed'); return; }
+    if (gt) { let ok = false; try { ok = await this._gtStart(); } catch (e) { console.warn('[walk] GT VILNYI start', e); } finally { this._gtBoot = false; } if (!ok) console.warn('[walk] GT VILNYI: no car could be placed'); return; }
     if (!lsGet('vrc.walk.help')) this._showHelp(true);
     setTimeout(() => { if (!this.disposed) this._tourLoad(); }, 500);       // 360° manifest → the "3D live / 360° real" pill
   }
@@ -1205,6 +1222,7 @@ export class Walkthrough {
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
+    if (this._warmer) { try { this._warmer.dispose(); } catch { /* */ } this._warmer = null; }   // v0.16.1
     if (this._lm) { try { this._lm.dispose(); } catch { /* */ } this._lm = null; }   // V10-lift music
     if (this._home) { try { this._home.dispose(); } catch { /* */ } this._home = null; }   // V18: the flat's radio / TV
     try { if (this._cgSpoke && typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } catch { /* optional */ }
@@ -1985,8 +2003,22 @@ export class Walkthrough {
     return [0, 1];
   }
 
+  // v0.16.1: the flat that a GT start left for later (see enter) — built before the visitor walks anywhere
+  async _ensureInterior() {
+    if (!this._aptLater || this.disposed) return this._interiorP || null;
+    this._aptLater = false;
+    return (this._interiorP = (async () => {
+      try {
+        await this._texReady(); if (this.disposed) return;
+        await this._buildApartment(); if (this.disposed) return;
+        if (!this.commons) await this._setFloor(this.unit.building, this.floor != null ? this.floor : 1);
+        this._renderRooms(); this._updateHud(true);
+      } catch (e) { console.warn('[walk] interior', e); }
+    })());
+  }
   async _goto(where, { instant = false, skipFloor = false } = {}) {
     if (this.riding || !this.unit) return;
+    if (this._aptLater && !this._gtBoot) await this._ensureInterior();
     if (!instant) await this._fade(true);
     try {
       let s = this._spot(where);
@@ -3088,6 +3120,17 @@ export class Walkthrough {
     for (let i = 0; i < 40 && this.busy; i++) await this._sleep(50);
     await this._enterCar(rec, { gesture: false });
     if (!this.drive) return false;
+    // v0.16.1: the drive world's shaders, in the variants of the gfx frame, are compiled in slices while the page veil is still
+    // up (the loading bar keeps moving); the first picture after the veil is the final one and does not stall
+    { const t0 = performance.now(); let ok = false;
+      try { ok = await this._gfxReadyWarm(this._isTouch ? 45000 : 30000); } catch (e) { console.warn('[walk] GT warm-up', e); }
+      if (!ok && !this._gfx && !this.disposed) { try { await warmList(this.renderer, this.scene, this.camera, warmCollect(this.scene), { slice: 25, cancelled: () => this.disposed }); } catch { /* */ } }
+      // the first gfx frames (still behind the veil) build what only they use: the sun's shadow-depth programs and the ~20 small
+      // post-processing passes, then the mirror in its HDR variant
+      this._gtBoot = false;
+      for (let i = 0; i < 3 && !this.disposed; i++) await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      this._gtWarmMs = Math.round(performance.now() - t0); mark('gt-warm'); }
+    if (!this.drive || this.disposed) return false;
     this._toast(this.t('walk.gt.start'), 6000);
     return true;
   }
@@ -3475,8 +3518,25 @@ export class Walkthrough {
     if (this.apt && this.apt.game) this.apt.game.frame(this, dt);   // snooker table (snooker.js): "Play" prompt; in play mode it owns the camera (walking is held by this.busy)
     try { this.env && this.env.update && this.env.update(dt, this.camera); } catch (e) { if (!this._envErr) { console.warn(e); this._envErr = true; } }
     if (this._game) this._gameTick(dt);                              // V9: people + police, after the cars moved (drive-game.js)
+    if (this._gtBoot) return;                                        // v0.16.1: GT start — nothing is drawn behind the page veil
+    this._warmTick();                                                // v0.16.1: new streamed meshes compile in slices (js/three/warm.js)
     if (this._renderFrame) this._renderFrame(dt); else this.renderer.render(this.scene, this.camera);   // V28: the drive world goes through gfx.js (plain render elsewhere)
     if (this._dyn) this._dyn.frame(performance.now());
+  }
+
+  // v0.16.1: in the city (driving, or on foot outdoors) a mesh that appears with a material never compiled before is hidden for
+  // a few frames while its program links in a slice of its own, in the variant of the frame that will draw it
+  _warmTick() {
+    if (!this._warmer) {
+      if (!this._worldReady) return;
+      this._warmer = createWatcher(this.renderer, this.scene, () => this.camera, {
+        state: () => (this.drive && this._gfx && this._gfxSun && this._gfx.driveState ? this._gfx.driveState(this.env && this.env.sun) : null),
+        prep: o => { if (this.drive && this._gfxSun && this._gfxCastOne) this._gfxCastOne(o); },
+        enabled: () => !!this.drive || !!(this._isOutside && this._isOutside(this.player.pos)),
+        slice: this._isTouch ? 10 : 14 });
+      this._warmer.adopt();                                          // what is there now was compiled by the start
+    }
+    this._warmer.tick(performance.now());
   }
 
   _update(dt) {

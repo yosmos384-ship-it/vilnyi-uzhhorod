@@ -303,7 +303,11 @@ const rt = (w, h, o = {}) => { const t = new THREE.WebGLRenderTarget(Math.max(1,
 // ------------------------------------------------------------------ the pipeline
 export function createGfx(renderer, opts = {}) {
   const world = opts.world || 'drive', extentK = opts.extentK || 1;
-  let setting = qualitySetting(), q = resolveQuality(renderer, setting), T = TIERS[q];
+  // v0.16.1: phones keep the car paint on the sky image instead of the live street probe — the probe re-rendered the street into
+  // a cube map (6 extra scene renders to start, one every 4 frames after) and switched every car material to a new shader
+  // variant (≈ 15–40 extra synchronous shader compiles on iOS Safari, which has no parallel shader compile)
+  const tierOf = k => (opts.touch && world === 'drive' && TIERS[k].probe ? { ...TIERS[k], probe: 0 } : TIERS[k]);
+  let setting = qualitySetting(), q = resolveQuality(renderer, setting), T = tierOf(q);
   let mode = 'day', G = GRADES.day, dead = false, failed = 0;
   const luts = {}; const lutOf = m => (luts[m] ||= makeLut(GRADES[m] || GRADES.day));
   const quad = new FullScreenQuad(null);
@@ -409,7 +413,7 @@ export function createGfx(renderer, opts = {}) {
     const now = performance.now();
     if (perf.n > 240 && now > perf.cool && perf.ema > 1 / 26) {
       const i = QUALITIES.indexOf(q);
-      if (i > 0) { q = QUALITIES[i - 1]; T = TIERS[q]; disposeTargets(); buildMaterials(); havePrev = false; if (sunS.light) applyShadowMode(); api.q = q; console.info('[gfx] auto quality →', q); }
+      if (i > 0) { q = QUALITIES[i - 1]; T = tierOf(q); disposeTargets(); buildMaterials(); havePrev = false; if (sunS.light) applyShadowMode(); api.q = q; console.info('[gfx] auto quality →', q); }
       perf.n = 0; perf.cool = now + 8000; perf.ema = 1 / 40;
     }
   }
@@ -485,7 +489,7 @@ export function createGfx(renderer, opts = {}) {
     setting = v || 'auto';
     const nq = resolveQuality(renderer, setting);
     if (nq === q && M) return q;
-    q = nq; T = TIERS[q]; disposeTargets(); buildMaterials(); havePrev = false;
+    q = nq; T = tierOf(q); disposeTargets(); buildMaterials(); havePrev = false;
     if (sunS.light) applyShadowMode();
     api.q = q;
     return q;
@@ -557,10 +561,24 @@ export function createGfx(renderer, opts = {}) {
   }
   function detachProbe() { probeRestore(); probe.mats = probe.pos = probe.hide = null; }
 
-  function dispose() { detachProbe(); if (probe.rt) probe.rt.dispose(); detachSun(); disposeTargets(); disposeMaterials(); for (const k in luts) luts[k].dispose(); quad.dispose(); dead = true; }
+  // v0.16.1: the render state of a gfx frame (scene into a linear HDR target, sun shadows per tier and sun height), applied
+  // for a moment so that shader programs can be compiled AHEAD of the first gfx frame in exactly the variants it will use
+  // (js/three/warm.js). Returns the function that restores the previous state. `light` = the sun before attachSun().
+  let warmRT = null;
+  function driveState(light = sunS.light) {
+    const prevT = renderer.getRenderTarget(), sm = renderer.shadowMap.enabled, st = renderer.shadowMap.type, cast = light ? light.castShadow : false;
+    if (T.post && !dead) { warmRT ||= new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: true }); renderer.setRenderTarget(warmRT); }
+    else renderer.setRenderTarget(null);
+    let on = !!T.shadow && !!light;
+    if (on) { _ld.copy(light.position).sub(light.target.position).normalize(); if (_ld.y < 0.12) on = false; }
+    if (renderer.shadowMap.enabled !== !!T.shadow) { renderer.shadowMap.enabled = !!T.shadow; renderer.shadowMap.type = THREE.PCFShadowMap; } if (light) light.castShadow = on;
+    return () => { renderer.setRenderTarget(prevT); renderer.shadowMap.enabled = sm; renderer.shadowMap.type = st; if (light) light.castShadow = cast; };
+  }
+  function dispose() { if (warmRT) warmRT.dispose(); detachProbe(); if (probe.rt) probe.rt.dispose(); detachSun(); disposeTargets(); disposeMaterials(); for (const k in luts) luts[k].dispose(); quad.dispose(); dead = true; }
 
   buildMaterials();
   const api = { q, backend: 'webgl2', world, render, setQuality, setMode, setCinema, attachSun, detachSun, attachProbe, detachProbe, dispose,
-    get setting() { return setting; }, get stats() { return { ...S, W, H, tier: q }; }, get alive() { return !dead; }, reset() { havePrev = false; } };
+    get setting() { return setting; }, get stats() { return { ...S, W, H, tier: q }; }, get alive() { return !dead; }, reset() { havePrev = false; },
+    driveState, get post() { return !dead && !!T.post; }, markCasters(scene) { if (T.shadow) { castT = 0; markCasters(scene); } } };
   return api;
 }

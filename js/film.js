@@ -25,7 +25,7 @@ function init() {
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   const noAuto = () => mqR.matches || saveData;
   const webm = !!video.canPlayType && video.canPlayType('video/webm; codecs="vp9, opus"') === 'probably';
-  let near = false, visible = false, userPaused = false, key = '', booted = false;
+  let near = false, visible = false, userPaused = false, key = '', booted = false, covered = false, resumeAt = 0;
   // this module runs before app.js sets the page language: until then use the language app.js will pick (initialLang)
   const curLang = () => (booted ? lang : initialLang());
 
@@ -53,8 +53,9 @@ function init() {
     sec.classList.toggle('film-vertical', v.vertical);
     video.poster = v.poster;
     if (!near && !force) return;
+    if (covered && !force) return;                    // v0.16.1: nothing is fetched while the 3D game covers the page
     if (v.key === key) return;
-    const tm = key ? video.currentTime : 0, wasPlaying = key && !video.paused;
+    const tm = key ? video.currentTime : resumeAt, wasPlaying = key && !video.paused; resumeAt = 0;
     key = v.key; video.src = v.src; video.preload = noAuto() && !force ? 'metadata' : 'auto';
     if (tm) video.addEventListener('loadedmetadata', () => { try { video.currentTime = tm; } catch (e) { /* not seekable yet */ } }, { once: true });
     if (wasPlaying || (!noAuto() && visible && !userPaused)) play();
@@ -94,6 +95,18 @@ function init() {
   if (!('IntersectionObserver' in window)) { near = true; load(); }
   else if (document.readyState === 'complete') observe();
   else addEventListener('load', observe, { once: true });
+
+  // v0.16.1: GT VILNYI / the walkthrough / the 360° tour cover the page → the film stops playing and, if it is still
+  // downloading, gives the connection back to the game (picked up again at the same second when the overlay closes)
+  { const H = document.documentElement, isCov = () => H.classList.contains('walk-open') || H.classList.contains('pano-open');
+    new MutationObserver(() => {
+      const c = isCov(); if (c === covered) return; covered = c;
+      if (c) {
+        if (!video.paused) video.pause();
+        let full = false; try { const b = video.buffered; full = !!(b.length && video.duration && b.end(b.length - 1) >= video.duration - 0.5); } catch (e) { /* */ }
+        if (key && !full) { resumeAt = video.currentTime || 0; key = ''; video.removeAttribute('src'); try { video.load(); } catch (e) { /* */ } }
+      } else { load(); if (key && visible && !noAuto() && !userPaused && video.paused && video.muted) play(); }
+    }).observe(H, { attributes: true, attributeFilter: ['class'] }); }
 
   const re = () => load();
   mqP.addEventListener ? mqP.addEventListener('change', re) : mqP.addListener(re);
