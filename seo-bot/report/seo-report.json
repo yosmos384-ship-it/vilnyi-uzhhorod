@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-23T13:07:26Z",
+ "generated": "2026-11-30T13:57:23Z",
  "base": "https://vilnyi-gt-city.uz.ua",
  "pages": 968,
  "sitemapUrls": 968,
@@ -26,7 +26,7 @@
  "htmlBytes": {
   "min": 14939,
   "max": 48679,
-  "avg": 22974
+  "avg": 22975
  },
  "eagerImageBytes": {
   "min": 0,
@@ -49,7 +49,7 @@
   "pinged": 969,
   "neverPinged": 0,
   "lastPing": {
-   "date": "2026-11-16",
+   "date": "2026-11-23",
    "urls": 941,
    "mode": "weekly"
   }
@@ -58,41 +58,41 @@
   {
    "url": "https://vilnyi-gt-city.uz.ua/",
    "scores": {
-    "performance": 30,
+    "performance": 33,
     "accessibility": 93,
     "best-practices": 100,
     "seo": 100
    },
-   "lcp_ms": 11735,
-   "cls": 0.143,
-   "tbt_ms": 2416,
-   "bytes": 3225406
+   "lcp_ms": 8107,
+   "cls": 0.095,
+   "tbt_ms": 2866,
+   "bytes": 3226189
   },
   {
    "url": "https://vilnyi-gt-city.uz.ua/uk/",
    "scores": {
-    "performance": 96,
+    "performance": 98,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
    },
-   "lcp_ms": 2778,
+   "lcp_ms": 2403,
    "cls": 0,
    "tbt_ms": 0,
-   "bytes": 376224
+   "bytes": 287140
   },
   {
    "url": "https://vilnyi-gt-city.uz.ua/en/",
    "scores": {
-    "performance": 100,
+    "performance": 98,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
    },
-   "lcp_ms": 1702,
+   "lcp_ms": 2299,
    "cls": 0,
    "tbt_ms": 0,
-   "bytes": 375240
+   "bytes": 286201
   },
   {
    "url": "https://vilnyi-gt-city.uz.ua/uk/apartments/",
@@ -102,10 +102,10 @@
     "best-practices": 100,
     "seo": 100
    },
-   "lcp_ms": 1228,
+   "lcp_ms": 1226,
    "cls": 0,
-   "tbt_ms": 17,
-   "bytes": 97105
+   "tbt_ms": 2,
+   "bytes": 97138
   },
   {
    "url": "https://vilnyi-gt-city.uz.ua/uk/layout/1b01/",
@@ -115,10 +115,10 @@
     "best-practices": 100,
     "seo": 100
    },
-   "lcp_ms": 787,
+   "lcp_ms": 902,
    "cls": 0,
-   "tbt_ms": 0,
-   "bytes": 19342
+   "tbt_ms": 29,
+   "bytes": 19359
   },
   {
    "url": "https://vilnyi-gt-city.uz.ua/uk/faq/",
@@ -128,10 +128,10 @@
     "best-practices": 100,
     "seo": 100
    },
-   "lcp_ms": 903,
+   "lcp_ms": 835,
    "cls": 0,
-   "tbt_ms": 2,
-   "bytes": 19581
+   "tbt_ms": 0,
+   "bytes": 19626
   }
  ],
  "ok": true
