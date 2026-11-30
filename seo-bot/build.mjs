@@ -117,7 +117,7 @@ function filmLd(l) {
 }
 const filmOg = l => { const [w, h] = FILM.size(l), u = BASE + FILM.file(l);
   return `<meta property="og:video" content="${u}"><meta property="og:video:secure_url" content="${u}"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="${w}"><meta property="og:video:height" content="${h}">`; };
-const filmFig = l => `<figure class="hero"><video controls muted playsinline preload="none" poster="/assets/film/poster-16x9.jpg" width="1920" height="1080" style="width:100%;height:auto;display:block;background:#050403" aria-label="${esc(FILM.t[l][0])}"><source src="${FILM.file(l)}" type="video/mp4"></video><figcaption>${esc(FILM.t[l][0])} · <span dir="ltr">© OpenStreetMap contributors</span></figcaption></figure>`;
+const filmFig = l => `<figure class="hero"><video controls muted playsinline preload="none" poster="/assets/film/poster-16x9.webp" width="1920" height="1080" style="width:100%;height:auto;display:block;background:#050403" aria-label="${esc(FILM.t[l][0])}"><source src="${FILM.file(l)}" type="video/mp4"></video><figcaption>${esc(FILM.t[l][0])} · <span dir="ltr">© OpenStreetMap contributors</span></figcaption></figure>`;
 const filmSitemap = l => `<video:video><video:thumbnail_loc>${FILM.thumb}</video:thumbnail_loc><video:title>${esc(FILM.t[l][0])}</video:title><video:description>${esc(FILM.t[l][1])}</video:description><video:content_loc>${BASE + FILM.file(l)}</video:content_loc><video:duration>${FILM.secs}</video:duration><video:publication_date>${FILM.upload}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>`;
 
 // responsive <img> from the gallery's own WebP variants (640 / 1200 px); never the 2400 px original
@@ -204,7 +204,7 @@ function head(l, p) {
     + `<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(l === 'uk' ? 'ЖК VILNYI' : 'VILNYI Uzhhorod')}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${p.canonical}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.ogAlt || p.h1)}"><meta property="og:locale" content="${S[l].locale}">`
     + LANGS.filter(x => x !== l).map(x => `<meta property="og:locale:alternate" content="${S[x].locale}">`).join('')
     + `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${og}">`
-    + (p.home ? filmOg(l) : '') + verif
+    + (p.home ? filmOg(l) + '<link rel="preload" as="image" href="/assets/film/poster-16x9.webp" type="image/webp" fetchpriority="high">' : '') + verif
     + `<link rel="icon" type="image/png" href="/assets/brand/group-apple-touch-icon.png"><link rel="apple-touch-icon" href="/assets/brand/group-apple-touch-icon.png"><link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">`
     + `<style>${CSS}</style><script type="application/ld+json">${JSON.stringify(p.ld).replace(/</g, '\\u003c')}</script></head>`;
 }
