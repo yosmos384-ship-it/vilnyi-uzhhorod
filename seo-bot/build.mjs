@@ -49,7 +49,10 @@ try {
 // ---------------------------------------------------------------- helpers
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // a value that already ends with a period (uk «2026 р.») swallows the template's own period: no «р..»
-const fill = (s, v = {}) => String(s).replace(/\{(\w+)\}(\.?)/g, (m, k, dot) => (v[k] !== undefined ? (String(v[k]).endsWith('.') ? String(v[k]) : v[k] + dot) : m));
+// Ukrainian numeral agreement: 1, 21, 101 → one; 2–4, 22–24 → few; 0, 5–20, 11–14, 25… → many
+const plural = (n, one, few, many) => { const x = Math.abs(parseInt(String(n).replace(/\D/g, ''), 10)) || 0, d = x % 10, h = x % 100; return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many; };
+// {k|one|few|many} → the uk noun form that agrees with v[k]; {k|one|other} → singular only for 1 (other languages); the number itself is written separately as {k}
+const fill = (s, v = {}) => String(s).replace(/\{(\w+)\|([^{}|]+)\|([^{}|]+)\|([^{}|]+)\}/g, (m, k, a, b, c) => (v[k] !== undefined ? plural(v[k], a, b, c) : m)).replace(/\{(\w+)\|([^{}|]+)\|([^{}|]+)\}/g, (m, k, a, b) => (v[k] !== undefined ? (Number(v[k]) === 1 ? a : b) : m)).replace(/\{(\w+)\}(\.?)/g, (m, k, dot) => (v[k] !== undefined ? (String(v[k]).endsWith('.') ? String(v[k]) : v[k] + dot) : m));
 const loc = l => S[l].locale.replace('_', '-');
 const nf2 = l => new Intl.NumberFormat(loc(l), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf = (l, d = 0) => new Intl.NumberFormat(loc(l), { maximumFractionDigits: d });
@@ -633,7 +636,7 @@ function llmsFull() {
   s += `## Layouts / Планування (key · building · rooms · total m² · floors · apartments · price UAH · price USD · page)\n`;
   for (const t of TYPES) { const us = unitsOf(t.key); s += `- ${t.key} · B${D.BUILDINGS[t.building].no} · ${t.rooms} · ${t.total} · ${ranges(us.map(u => u.floor))} · ${us.length} · ${us[0].price} · ${us[0].usd} · ${url('en', `layout/${slug(t.key)}/`)}\n`; }
   s += `\n## Nearby / Поруч (straight-line distance from the plot)\n${POIS.filter(x => x.distanceM > 0).sort((a, c) => a.distanceM - c.distanceM).map(x => `- ${x.name.en} / ${x.name.uk}: ${x.approx ? '≈' : ''}${x.distanceM} m`).join('\n')}\n`;
-  s += `\n## Construction progress / Хід будівництва\n${[...D.PROGRESS.timeline].sort((a, c) => c.date.localeCompare(a.date)).map(e => `- ${e.date}: ${e.photos.length} photos (${[...new Set(e.photos.map(x => x.building))].join(', ')})`).join('\n')}\n`;
+  s += `\n## Construction progress / Хід будівництва\n${[...D.PROGRESS.timeline].sort((a, c) => c.date.localeCompare(a.date)).map(e => `- ${e.date}: ${e.photos.length} ${e.photos.length === 1 ? 'photo' : 'photos'} (${[...new Set(e.photos.map(x => x.building))].join(', ')})`).join('\n')}\n`;
   return s;
 }
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'CCBot', 'Googlebot', 'YandexBot', 'DuckDuckBot', 'Amazonbot', 'meta-externalagent'];
