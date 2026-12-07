@@ -1,0 +1,138 @@
+{
+ "generated": "2026-12-07T13:46:18Z",
+ "base": "https://vilnyi-gt-city.uz.ua",
+ "pages": 968,
+ "sitemapUrls": 968,
+ "jsonldTypes": {
+  "AboutPage": 8,
+  "AggregateOffer": 21,
+  "Apartment": 854,
+  "ApartmentComplex": 968,
+  "BreadcrumbList": 959,
+  "CollectionPage": 35,
+  "ContactPage": 7,
+  "FAQPage": 7,
+  "ImageGallery": 7,
+  "ItemList": 35,
+  "LocalBusiness": 7,
+  "Offer": 854,
+  "Organization": 968,
+  "ParkingFacility": 7,
+  "Residence": 970,
+  "VideoObject": 8,
+  "WebPage": 911,
+  "WebSite": 968
+ },
+ "htmlBytes": {
+  "min": 14931,
+  "max": 48679,
+  "avg": 22968
+ },
+ "eagerImageBytes": {
+  "min": 0,
+  "max": 445602,
+  "avg": 12305
+ },
+ "titleLength": {
+  "min": 16,
+  "max": 103,
+  "avg": 31
+ },
+ "descriptionLength": {
+  "min": 104,
+  "max": 280,
+  "avg": 125
+ },
+ "issueCounts": {},
+ "issues": {},
+ "indexnow": {
+  "pinged": 969,
+  "neverPinged": 0,
+  "lastPing": {
+   "date": "2026-11-30",
+   "urls": 941,
+   "mode": "weekly"
+  }
+ },
+ "lighthouse": [
+  {
+   "url": "https://vilnyi-gt-city.uz.ua/",
+   "scores": {
+    "performance": 49,
+    "accessibility": 93,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "lcp_ms": 11668,
+   "cls": 0.077,
+   "tbt_ms": 709,
+   "bytes": 3226218
+  },
+  {
+   "url": "https://vilnyi-gt-city.uz.ua/uk/",
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "lcp_ms": 2401,
+   "cls": 0,
+   "tbt_ms": 0,
+   "bytes": 287131
+  },
+  {
+   "url": "https://vilnyi-gt-city.uz.ua/en/",
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "lcp_ms": 2266,
+   "cls": 0,
+   "tbt_ms": 0,
+   "bytes": 286205
+  },
+  {
+   "url": "https://vilnyi-gt-city.uz.ua/uk/apartments/",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "lcp_ms": 1304,
+   "cls": 0,
+   "tbt_ms": 0,
+   "bytes": 96928
+  },
+  {
+   "url": "https://vilnyi-gt-city.uz.ua/uk/layout/1b01/",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "lcp_ms": 765,
+   "cls": 0,
+   "tbt_ms": 0,
+   "bytes": 19317
+  },
+  {
+   "url": "https://vilnyi-gt-city.uz.ua/uk/faq/",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "lcp_ms": 845,
+   "cls": 0,
+   "tbt_ms": 0,
+   "bytes": 19588
+  }
+ ],
+ "ok": true
+}
