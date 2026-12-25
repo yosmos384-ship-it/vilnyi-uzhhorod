@@ -1,6 +1,6 @@
 # ЖК VILNYI — full facts (Українською + English)
 
-Source: https://vilnyi-gt-city.uz.ua/ · updated 2026-12-24 · prices at the NBU rate of 2026-12-24
+Source: https://vilnyi-gt-city.uz.ua/ · updated 2026-12-25 · prices at the NBU rate of 2026-12-25
 
 ## Факти
 - Назва: ЖК VILNYI (VILNYI, «Вільний»)
@@ -17,8 +17,8 @@ Source: https://vilnyi-gt-city.uz.ua/ · updated 2026-12-24 · prices at the NBU
 - Квартир: 462
 - Квартири за кімнатами: 310 однокімнатних, 130 двокімнатних, 22 трикімнатних
 - Площі: 1-кімн. 24,48–45,97 м²; 2-кімн. 38,89–88,60 м²; 3-кімн. 69,53–122,50 м²
-- Ціна: 1300 $ за м² загальної площі; 58 481 ₴ за м² за курсом НБУ 44,9851 на 24 грудня 2026 р.
-- Ціни від: 1-кімн. 1 431 615 ₴; 2-кімн. 2 274 326 ₴; 3-кімн. 4 066 184 ₴
+- Ціна: 1300 $ за м² загальної площі; 58 442 ₴ за м² за курсом НБУ 44,9557 на 25 грудня 2026 р.
+- Ціни від: 1-кімн. 1 430 660 ₴; 2-кімн. 2 272 809 ₴; 3-кімн. 4 063 472 ₴
 - Оплата: 100% або розтермінування від забудовника до 17 місяців, перший внесок 30–50%
 - Знижки: 5% військовим і медичним працівникам (не сумуються)
 - єОселя / єВідновлення: недоступні
@@ -60,7 +60,7 @@ https://vilnyi-gt-city.uz.ua/uk/faq/#location
 https://vilnyi-gt-city.uz.ua/uk/faq/#developer
 
 ### Які ціни на квартири в ЖК VILNYI?
-Ціна для всіх квартир — 1300 $ за м² загальної площі, у гривні за офіційним курсом НБУ: 58 481 ₴ за м² (курс 44,9851 ₴/$ на 24 грудня 2026 р.). Однокімнатні — від 1 431 615 ₴, двокімнатні — від 2 274 326 ₴, трикімнатні — від 4 066 184 ₴.
+Ціна для всіх квартир — 1300 $ за м² загальної площі, у гривні за офіційним курсом НБУ: 58 442 ₴ за м² (курс 44,9557 ₴/$ на 25 грудня 2026 р.). Однокімнатні — від 1 430 660 ₴, двокімнатні — від 2 272 809 ₴, трикімнатні — від 4 063 472 ₴.
 https://vilnyi-gt-city.uz.ua/uk/faq/#price
 
 ### Чи є розтермінування?
@@ -126,8 +126,8 @@ https://vilnyi-gt-city.uz.ua/uk/faq/#contact
 - Apartments: 462
 - Apartments by rooms: 310 one-room, 130 two-room, 22 three-room
 - Areas: 1-room 24.48–45.97 m²; 2-room 38.89–88.60 m²; 3-room 69.53–122.50 m²
-- Price: 1300 $ per m² of total area; 58,481 ₴ per m² at the NBU rate of 44.9851 on December 24, 2026
-- Prices from: 1-room 1,431,615 ₴; 2-room 2,274,326 ₴; 3-room 4,066,184 ₴
+- Price: 1300 $ per m² of total area; 58,442 ₴ per m² at the NBU rate of 44.9557 on December 25, 2026
+- Prices from: 1-room 1,430,660 ₴; 2-room 2,272,809 ₴; 3-room 4,063,472 ₴
 - Payment: 100% or developer instalments up to 17 months, 30–50% first payment
 - Discounts: 5% for military personnel and for medical workers (not combined)
 - eOselia / eVidnovlennia: not available
@@ -169,7 +169,7 @@ The developer is VILNYI Group (15 years of experience; projects QCC2, Q CITIUM a
 https://vilnyi-gt-city.uz.ua/en/faq/#developer
 
 ### What are apartment prices at VILNYI?
-One price for every apartment: 1300 $ per m² of total area, paid in hryvnia at the official National Bank of Ukraine rate — 58,481 ₴ per m² (rate 44.9851 UAH/$ on December 24, 2026). One-room apartments from 1,431,615 ₴, two-room from 2,274,326 ₴, three-room from 4,066,184 ₴.
+One price for every apartment: 1300 $ per m² of total area, paid in hryvnia at the official National Bank of Ukraine rate — 58,442 ₴ per m² (rate 44.9557 UAH/$ on December 25, 2026). One-room apartments from 1,430,660 ₴, two-room from 2,272,809 ₴, three-room from 4,063,472 ₴.
 https://vilnyi-gt-city.uz.ua/en/faq/#price
 
 ### Are instalments available?
@@ -221,128 +221,128 @@ Phone +38 050 010 07 23, WhatsApp and Viber +38 067 527 98 18, e-mail gvilnyi@gm
 https://vilnyi-gt-city.uz.ua/en/faq/#contact
 
 ## Layouts / Планування (key · building · rooms · total m² · floors · apartments · price UAH · price USD · page)
-- 1B01 · B1 · 2 · 65.16 · 2–12 · 11 · 3810622 · 84708 · https://vilnyi-gt-city.uz.ua/en/layout/1b01/
-- 1B02 · B1 · 3 · 80.76 · 2–12 · 11 · 4722926 · 104988 · https://vilnyi-gt-city.uz.ua/en/layout/1b02/
-- 1B03 · B1 · 1 · 40.58 · 2–12 · 11 · 2373159 · 52754 · https://vilnyi-gt-city.uz.ua/en/layout/1b03/
-- 1B04 · B1 · 1 · 34.16 · 2–12 · 11 · 1997711 · 44408 · https://vilnyi-gt-city.uz.ua/en/layout/1b04/
-- 1B05 · B1 · 2 · 54.82 · 2–12 · 11 · 3205928 · 71266 · https://vilnyi-gt-city.uz.ua/en/layout/1b05/
-- 1B06 · B1 · 1 · 29.18 · 2–12 · 11 · 1706476 · 37934 · https://vilnyi-gt-city.uz.ua/en/layout/1b06/
-- 1B07 · B1 · 1 · 34.27 · 2–12 · 11 · 2004144 · 44551 · https://vilnyi-gt-city.uz.ua/en/layout/1b07/
-- 1B08 · B1 · 1 · 26.31 · 2–12 · 11 · 1538635 · 34203 · https://vilnyi-gt-city.uz.ua/en/layout/1b08/
-- 1B09 · B1 · 1 · 27.86 · 2–12 · 11 · 1629281 · 36218 · https://vilnyi-gt-city.uz.ua/en/layout/1b09/
-- 1B10 · B1 · 1 · 31.24 · 2–12 · 11 · 1826946 · 40612 · https://vilnyi-gt-city.uz.ua/en/layout/1b10/
-- 1B11 · B1 · 1 · 34.5 · 2–12 · 11 · 2017595 · 44850 · https://vilnyi-gt-city.uz.ua/en/layout/1b11/
-- 1C01 · B1 · 2 · 72.73 · 13 · 1 · 4253323 · 94549 · https://vilnyi-gt-city.uz.ua/en/layout/1c01/
-- 1C02 · B1 · 3 · 82.43 · 13 · 1 · 4820589 · 107159 · https://vilnyi-gt-city.uz.ua/en/layout/1c02/
-- 1C03 · B1 · 3 · 122.5 · 13 · 1 · 7163923 · 159250 · https://vilnyi-gt-city.uz.ua/en/layout/1c03/
-- 1C04 · B1 · 2 · 88.6 · 13 · 1 · 5181417 · 115180 · https://vilnyi-gt-city.uz.ua/en/layout/1c04/
-- 1D01 · B1 · 2 · 58.54 · 14–16 · 3 · 3423478 · 76102 · https://vilnyi-gt-city.uz.ua/en/layout/1d01/
-- 1D02 · B1 · 3 · 82.81 · 14–16 · 3 · 4842812 · 107653 · https://vilnyi-gt-city.uz.ua/en/layout/1d02/
-- 1D03 · B1 · 3 · 101.25 · 14–16 · 3 · 5921201 · 131625 · https://vilnyi-gt-city.uz.ua/en/layout/1d03/
-- 1D04 · B1 · 2 · 69.28 · 14–16 · 3 · 4051564 · 90064 · https://vilnyi-gt-city.uz.ua/en/layout/1d04/
-- 2A01 · B2 · 2 · 67.94 · 1 · 1 · 3973199 · 88322 · https://vilnyi-gt-city.uz.ua/en/layout/2a01/
-- 2A02 · B2 · 1 · 28.2 · 1 · 1 · 1649164 · 36660 · https://vilnyi-gt-city.uz.ua/en/layout/2a02/
-- 2B01 · B2 · 2 · 58.91 · 2 · 1 · 3445116 · 76583 · https://vilnyi-gt-city.uz.ua/en/layout/2b01/
-- 2B02 · B2 · 1 · 29.12 · 2 · 1 · 1702967 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2b02/
-- 2B03 · B2 · 1 · 27.36 · 2 · 1 · 1600040 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2b03/
-- 2B04 · B2 · 1 · 27.45 · 2 · 1 · 1605303 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2b04/
-- 2C01 · B2 · 2 · 58.91 · 3 · 1 · 3445116 · 76583 · https://vilnyi-gt-city.uz.ua/en/layout/2c01/
-- 2C02 · B2 · 2 · 68.41 · 3 · 1 · 4000685 · 88933 · https://vilnyi-gt-city.uz.ua/en/layout/2c02/
-- 2C03 · B2 · 1 · 29.12 · 3 · 1 · 1702967 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2c03/
-- 2C04 · B2 · 1 · 27.36 · 3 · 1 · 1600040 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2c04/
-- 2C05 · B2 · 1 · 27.45 · 3 · 1 · 1605303 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2c05/
-- 2D01 · B2 · 2 · 61.84 · 4 · 1 · 3616465 · 80392 · https://vilnyi-gt-city.uz.ua/en/layout/2d01/
-- 2D02 · B2 · 3 · 80.74 · 4 · 1 · 4721756 · 104962 · https://vilnyi-gt-city.uz.ua/en/layout/2d02/
-- 2D03 · B2 · 1 · 24.48 · 4 · 1 · 1431615 · 31824 · https://vilnyi-gt-city.uz.ua/en/layout/2d03/
-- 2D04 · B2 · 1 · 30.79 · 4 · 1 · 1800630 · 40027 · https://vilnyi-gt-city.uz.ua/en/layout/2d04/
-- 2D05 · B2 · 1 · 34.11 · 4 · 1 · 1994787 · 44343 · https://vilnyi-gt-city.uz.ua/en/layout/2d05/
-- 2D06 · B2 · 2 · 60.62 · 4 · 1 · 3545118 · 78806 · https://vilnyi-gt-city.uz.ua/en/layout/2d06/
-- 2D07 · B2 · 1 · 27.82 · 4 · 1 · 1626941 · 36166 · https://vilnyi-gt-city.uz.ua/en/layout/2d07/
-- 2D08 · B2 · 1 · 27.29 · 4 · 1 · 1595946 · 35477 · https://vilnyi-gt-city.uz.ua/en/layout/2d08/
-- 2D09 · B2 · 1 · 26.96 · 4 · 1 · 1576648 · 35048 · https://vilnyi-gt-city.uz.ua/en/layout/2d09/
-- 2D10 · B2 · 1 · 26.32 · 4 · 1 · 1539220 · 34216 · https://vilnyi-gt-city.uz.ua/en/layout/2d10/
-- 2D11 · B2 · 1 · 40.39 · 4 · 1 · 2362048 · 52507 · https://vilnyi-gt-city.uz.ua/en/layout/2d11/
-- 2D12 · B2 · 1 · 29.12 · 4 · 1 · 1702967 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2d12/
-- 2D13 · B2 · 1 · 27.36 · 4 · 1 · 1600040 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2d13/
-- 2D14 · B2 · 1 · 27.45 · 4 · 1 · 1605303 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2d14/
-- 2E01 · B2 · 2 · 58.91 · 5–6 · 2 · 3445116 · 76583 · https://vilnyi-gt-city.uz.ua/en/layout/2e01/
-- 2E02 · B2 · 3 · 69.53 · 5–6 · 2 · 4066184 · 90389 · https://vilnyi-gt-city.uz.ua/en/layout/2e02/
-- 2E03 · B2 · 1 · 25.32 · 5–6 · 2 · 1480739 · 32916 · https://vilnyi-gt-city.uz.ua/en/layout/2e03/
-- 2E04 · B2 · 1 · 31.91 · 5–6 · 2 · 1866129 · 41483 · https://vilnyi-gt-city.uz.ua/en/layout/2e04/
-- 2E05 · B2 · 1 · 35.22 · 5–6 · 2 · 2059701 · 45786 · https://vilnyi-gt-city.uz.ua/en/layout/2e05/
-- 2E06 · B2 · 2 · 47.6 · 5–6 · 2 · 2783696 · 61880 · https://vilnyi-gt-city.uz.ua/en/layout/2e06/
-- 2E07 · B2 · 1 · 28.6 · 5–6 · 2 · 1672557 · 37180 · https://vilnyi-gt-city.uz.ua/en/layout/2e07/
-- 2E08 · B2 · 1 · 28.07 · 5–6 · 2 · 1641562 · 36491 · https://vilnyi-gt-city.uz.ua/en/layout/2e08/
-- 2E09 · B2 · 1 · 27.72 · 5–6 · 2 · 1621093 · 36036 · https://vilnyi-gt-city.uz.ua/en/layout/2e09/
-- 2E10 · B2 · 1 · 27.13 · 5–6 · 2 · 1586590 · 35269 · https://vilnyi-gt-city.uz.ua/en/layout/2e10/
-- 2E11 · B2 · 1 · 36.23 · 5–6 · 2 · 2118767 · 47099 · https://vilnyi-gt-city.uz.ua/en/layout/2e11/
-- 2E12 · B2 · 1 · 29.12 · 5–6 · 2 · 1702967 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2e12/
-- 2E13 · B2 · 1 · 27.36 · 5–6 · 2 · 1600040 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2e13/
-- 2E14 · B2 · 1 · 27.45 · 5–6 · 2 · 1605303 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2e14/
-- 3A01 · B3 · 2 · 38.89 · 1 · 1 · 2274326 · 50557 · https://vilnyi-gt-city.uz.ua/en/layout/3a01/
-- 3A02 · B3 · 1 · 29.71 · 1 · 1 · 1737471 · 38623 · https://vilnyi-gt-city.uz.ua/en/layout/3a02/
-- 3A03 · B3 · 2 · 54.99 · 1 · 1 · 3215870 · 71487 · https://vilnyi-gt-city.uz.ua/en/layout/3a03/
-- 3A04 · B3 · 1 · 44.69 · 1 · 1 · 2613516 · 58097 · https://vilnyi-gt-city.uz.ua/en/layout/3a04/
-- 3B01 · B3 · 1 · 35.81 · 2 · 1 · 2094205 · 46553 · https://vilnyi-gt-city.uz.ua/en/layout/3b01/
-- 3B02 · B3 · 2 · 43.1 · 2 · 1 · 2520531 · 56030 · https://vilnyi-gt-city.uz.ua/en/layout/3b02/
-- 3B03 · B3 · 1 · 33.86 · 2 · 1 · 1980167 · 44018 · https://vilnyi-gt-city.uz.ua/en/layout/3b03/
-- 3B04 · B3 · 2 · 49.95 · 2 · 1 · 2921126 · 64935 · https://vilnyi-gt-city.uz.ua/en/layout/3b04/
-- 3B05 · B3 · 1 · 42.56 · 2 · 1 · 2488951 · 55328 · https://vilnyi-gt-city.uz.ua/en/layout/3b05/
-- 3C01 · B3 · 2 · 50.38 · 3 · 1 · 2946273 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3c01/
-- 3C02 · B3 · 2 · 53.06 · 3 · 1 · 3103002 · 68978 · https://vilnyi-gt-city.uz.ua/en/layout/3c02/
-- 3C03 · B3 · 1 · 27.17 · 3 · 1 · 1588929 · 35321 · https://vilnyi-gt-city.uz.ua/en/layout/3c03/
-- 3C04 · B3 · 1 · 42.51 · 3 · 1 · 2486027 · 55263 · https://vilnyi-gt-city.uz.ua/en/layout/3c04/
-- 3C05 · B3 · 1 · 35.81 · 3 · 1 · 2094205 · 46553 · https://vilnyi-gt-city.uz.ua/en/layout/3c05/
-- 3C06 · B3 · 2 · 43.1 · 3 · 1 · 2520531 · 56030 · https://vilnyi-gt-city.uz.ua/en/layout/3c06/
-- 3C07 · B3 · 1 · 33.86 · 3 · 1 · 1980167 · 44018 · https://vilnyi-gt-city.uz.ua/en/layout/3c07/
-- 3C08 · B3 · 2 · 49.95 · 3 · 1 · 2921126 · 64935 · https://vilnyi-gt-city.uz.ua/en/layout/3c08/
-- 3C09 · B3 · 1 · 42.61 · 3 · 1 · 2491875 · 55393 · https://vilnyi-gt-city.uz.ua/en/layout/3c09/
-- 3C10 · B3 · 2 · 58.19 · 3 · 1 · 3403009 · 75647 · https://vilnyi-gt-city.uz.ua/en/layout/3c10/
-- 3C11 · B3 · 1 · 40.28 · 3 · 1 · 2355615 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3c11/
-- 3D01 · B3 · 2 · 50.38 · 4–12 · 9 · 2946273 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3d01/
-- 3D02 · B3 · 2 · 46.47 · 4–12 · 9 · 2717612 · 60411 · https://vilnyi-gt-city.uz.ua/en/layout/3d02/
-- 3D03 · B3 · 1 · 27.48 · 4–12 · 9 · 1607058 · 35724 · https://vilnyi-gt-city.uz.ua/en/layout/3d03/
-- 3D04 · B3 · 1 · 40.11 · 4–12 · 9 · 2345673 · 52143 · https://vilnyi-gt-city.uz.ua/en/layout/3d04/
-- 3D05 · B3 · 1 · 35.81 · 4–12 · 9 · 2094205 · 46553 · https://vilnyi-gt-city.uz.ua/en/layout/3d05/
-- 3D06 · B3 · 2 · 43.1 · 4–12 · 9 · 2520531 · 56030 · https://vilnyi-gt-city.uz.ua/en/layout/3d06/
-- 3D07 · B3 · 1 · 33.86 · 4–12 · 9 · 1980167 · 44018 · https://vilnyi-gt-city.uz.ua/en/layout/3d07/
-- 3D08 · B3 · 2 · 49.95 · 4–12 · 9 · 2921126 · 64935 · https://vilnyi-gt-city.uz.ua/en/layout/3d08/
-- 3D09 · B3 · 1 · 41.66 · 4–12 · 9 · 2436318 · 54158 · https://vilnyi-gt-city.uz.ua/en/layout/3d09/
-- 3D10 · B3 · 2 · 56.9 · 4–12 · 9 · 3327569 · 73970 · https://vilnyi-gt-city.uz.ua/en/layout/3d10/
-- 3D11 · B3 · 1 · 40.28 · 4–12 · 9 · 2355615 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3d11/
-- 3E01 · B3 · 2 · 50.38 · 13 · 1 · 2946273 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3e01/
-- 3E02 · B3 · 2 · 46.94 · 13 · 1 · 2745098 · 61022 · https://vilnyi-gt-city.uz.ua/en/layout/3e02/
-- 3E03 · B3 · 1 · 27.46 · 13 · 1 · 1605888 · 35698 · https://vilnyi-gt-city.uz.ua/en/layout/3e03/
-- 3E04 · B3 · 1 · 40.11 · 13 · 1 · 2345673 · 52143 · https://vilnyi-gt-city.uz.ua/en/layout/3e04/
-- 3E05 · B3 · 2 · 76.19 · 13 · 1 · 4455667 · 99047 · https://vilnyi-gt-city.uz.ua/en/layout/3e05/
-- 3E06 · B3 · 2 · 76.89 · 13 · 1 · 4496604 · 99957 · https://vilnyi-gt-city.uz.ua/en/layout/3e06/
-- 3E07 · B3 · 2 · 56.62 · 13 · 1 · 3311194 · 73606 · https://vilnyi-gt-city.uz.ua/en/layout/3e07/
-- 3E08 · B3 · 1 · 40.28 · 13 · 1 · 2355615 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3e08/
-- 3F01 · B3 · 2 · 50.38 · 14–17 · 4 · 2946273 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3f01/
-- 3F02 · B3 · 2 · 46.47 · 14–17 · 4 · 2717612 · 60411 · https://vilnyi-gt-city.uz.ua/en/layout/3f02/
-- 3F03 · B3 · 1 · 27.46 · 14–17 · 4 · 1605888 · 35698 · https://vilnyi-gt-city.uz.ua/en/layout/3f03/
-- 3F04 · B3 · 1 · 40.11 · 14–17 · 4 · 2345673 · 52143 · https://vilnyi-gt-city.uz.ua/en/layout/3f04/
-- 3F05 · B3 · 2 · 66.65 · 14–17 · 4 · 3897759 · 86645 · https://vilnyi-gt-city.uz.ua/en/layout/3f05/
-- 3F06 · B3 · 2 · 65.07 · 14–17 · 4 · 3805359 · 84591 · https://vilnyi-gt-city.uz.ua/en/layout/3f06/
-- 3F07 · B3 · 2 · 56.62 · 14–17 · 4 · 3311194 · 73606 · https://vilnyi-gt-city.uz.ua/en/layout/3f07/
-- 3F08 · B3 · 1 · 40.28 · 14–17 · 4 · 2355615 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3f08/
-- 4A01 · B4 · 1 · 39.62 · 1 · 1 · 2317017 · 51506 · https://vilnyi-gt-city.uz.ua/en/layout/4a01/
-- 4A02 · B4 · 2 · 52.94 · 1 · 1 · 3095984 · 68822 · https://vilnyi-gt-city.uz.ua/en/layout/4a02/
-- 4A03 · B4 · 1 · 27.01 · 1 · 1 · 1579572 · 35113 · https://vilnyi-gt-city.uz.ua/en/layout/4a03/
-- 4A04 · B4 · 2 · 73.21 · 1 · 1 · 4281394 · 95173 · https://vilnyi-gt-city.uz.ua/en/layout/4a04/
-- 4A05 · B4 · 1 · 27.38 · 1 · 1 · 1601210 · 35594 · https://vilnyi-gt-city.uz.ua/en/layout/4a05/
-- 4B01 · B4 · 1 · 40.08 · 2–10 · 9 · 2343918 · 52104 · https://vilnyi-gt-city.uz.ua/en/layout/4b01/
-- 4B02 · B4 · 2 · 52.69 · 2–10 · 9 · 3081364 · 68497 · https://vilnyi-gt-city.uz.ua/en/layout/4b02/
-- 4B03 · B4 · 1 · 27.84 · 2–10 · 9 · 1628111 · 36192 · https://vilnyi-gt-city.uz.ua/en/layout/4b03/
-- 4B04 · B4 · 1 · 29.64 · 2–10 · 9 · 1733377 · 38532 · https://vilnyi-gt-city.uz.ua/en/layout/4b04/
-- 4B05 · B4 · 1 · 43.75 · 2–10 · 9 · 2558544 · 56875 · https://vilnyi-gt-city.uz.ua/en/layout/4b05/
-- 4B06 · B4 · 1 · 37.18 · 2–10 · 9 · 2174324 · 48334 · https://vilnyi-gt-city.uz.ua/en/layout/4b06/
-- 4B07 · B4 · 1 · 39.13 · 2–10 · 9 · 2288362 · 50869 · https://vilnyi-gt-city.uz.ua/en/layout/4b07/
-- 4B08 · B4 · 1 · 38.6 · 2–10 · 9 · 2257367 · 50180 · https://vilnyi-gt-city.uz.ua/en/layout/4b08/
-- 4B09 · B4 · 1 · 45.97 · 2–10 · 9 · 2688372 · 59761 · https://vilnyi-gt-city.uz.ua/en/layout/4b09/
-- 4B10 · B4 · 1 · 39.38 · 2–10 · 9 · 2302982 · 51194 · https://vilnyi-gt-city.uz.ua/en/layout/4b10/
-- 4B11 · B4 · 1 · 36.95 · 2–10 · 9 · 2160873 · 48035 · https://vilnyi-gt-city.uz.ua/en/layout/4b11/
-- 4B12 · B4 · 1 · 26.86 · 2–10 · 9 · 1570800 · 34918 · https://vilnyi-gt-city.uz.ua/en/layout/4b12/
+- 1B01 · B1 · 2 · 65.16 · 2–12 · 11 · 3808081 · 84708 · https://vilnyi-gt-city.uz.ua/en/layout/1b01/
+- 1B02 · B1 · 3 · 80.76 · 2–12 · 11 · 4719776 · 104988 · https://vilnyi-gt-city.uz.ua/en/layout/1b02/
+- 1B03 · B1 · 1 · 40.58 · 2–12 · 11 · 2371576 · 52754 · https://vilnyi-gt-city.uz.ua/en/layout/1b03/
+- 1B04 · B1 · 1 · 34.16 · 2–12 · 11 · 1996379 · 44408 · https://vilnyi-gt-city.uz.ua/en/layout/1b04/
+- 1B05 · B1 · 2 · 54.82 · 2–12 · 11 · 3203790 · 71266 · https://vilnyi-gt-city.uz.ua/en/layout/1b05/
+- 1B06 · B1 · 1 · 29.18 · 2–12 · 11 · 1705338 · 37934 · https://vilnyi-gt-city.uz.ua/en/layout/1b06/
+- 1B07 · B1 · 1 · 34.27 · 2–12 · 11 · 2002807 · 44551 · https://vilnyi-gt-city.uz.ua/en/layout/1b07/
+- 1B08 · B1 · 1 · 26.31 · 2–12 · 11 · 1537609 · 34203 · https://vilnyi-gt-city.uz.ua/en/layout/1b08/
+- 1B09 · B1 · 1 · 27.86 · 2–12 · 11 · 1628194 · 36218 · https://vilnyi-gt-city.uz.ua/en/layout/1b09/
+- 1B10 · B1 · 1 · 31.24 · 2–12 · 11 · 1825728 · 40612 · https://vilnyi-gt-city.uz.ua/en/layout/1b10/
+- 1B11 · B1 · 1 · 34.5 · 2–12 · 11 · 2016249 · 44850 · https://vilnyi-gt-city.uz.ua/en/layout/1b11/
+- 1C01 · B1 · 2 · 72.73 · 13 · 1 · 4250487 · 94549 · https://vilnyi-gt-city.uz.ua/en/layout/1c01/
+- 1C02 · B1 · 3 · 82.43 · 13 · 1 · 4817374 · 107159 · https://vilnyi-gt-city.uz.ua/en/layout/1c02/
+- 1C03 · B1 · 3 · 122.5 · 13 · 1 · 7159145 · 159250 · https://vilnyi-gt-city.uz.ua/en/layout/1c03/
+- 1C04 · B1 · 2 · 88.6 · 13 · 1 · 5177961 · 115180 · https://vilnyi-gt-city.uz.ua/en/layout/1c04/
+- 1D01 · B1 · 2 · 58.54 · 14–16 · 3 · 3421195 · 76102 · https://vilnyi-gt-city.uz.ua/en/layout/1d01/
+- 1D02 · B1 · 3 · 82.81 · 14–16 · 3 · 4839582 · 107653 · https://vilnyi-gt-city.uz.ua/en/layout/1d02/
+- 1D03 · B1 · 3 · 101.25 · 14–16 · 3 · 5917253 · 131625 · https://vilnyi-gt-city.uz.ua/en/layout/1d03/
+- 1D04 · B1 · 2 · 69.28 · 14–16 · 3 · 4048862 · 90064 · https://vilnyi-gt-city.uz.ua/en/layout/1d04/
+- 2A01 · B2 · 2 · 67.94 · 1 · 1 · 3970549 · 88322 · https://vilnyi-gt-city.uz.ua/en/layout/2a01/
+- 2A02 · B2 · 1 · 28.2 · 1 · 1 · 1648064 · 36660 · https://vilnyi-gt-city.uz.ua/en/layout/2a02/
+- 2B01 · B2 · 2 · 58.91 · 2 · 1 · 3442818 · 76583 · https://vilnyi-gt-city.uz.ua/en/layout/2b01/
+- 2B02 · B2 · 1 · 29.12 · 2 · 1 · 1701831 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2b02/
+- 2B03 · B2 · 1 · 27.36 · 2 · 1 · 1598973 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2b03/
+- 2B04 · B2 · 1 · 27.45 · 2 · 1 · 1604233 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2b04/
+- 2C01 · B2 · 2 · 58.91 · 3 · 1 · 3442818 · 76583 · https://vilnyi-gt-city.uz.ua/en/layout/2c01/
+- 2C02 · B2 · 2 · 68.41 · 3 · 1 · 3998017 · 88933 · https://vilnyi-gt-city.uz.ua/en/layout/2c02/
+- 2C03 · B2 · 1 · 29.12 · 3 · 1 · 1701831 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2c03/
+- 2C04 · B2 · 1 · 27.36 · 3 · 1 · 1598973 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2c04/
+- 2C05 · B2 · 1 · 27.45 · 3 · 1 · 1604233 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2c05/
+- 2D01 · B2 · 2 · 61.84 · 4 · 1 · 3614053 · 80392 · https://vilnyi-gt-city.uz.ua/en/layout/2d01/
+- 2D02 · B2 · 3 · 80.74 · 4 · 1 · 4718607 · 104962 · https://vilnyi-gt-city.uz.ua/en/layout/2d02/
+- 2D03 · B2 · 1 · 24.48 · 4 · 1 · 1430660 · 31824 · https://vilnyi-gt-city.uz.ua/en/layout/2d03/
+- 2D04 · B2 · 1 · 30.79 · 4 · 1 · 1799429 · 40027 · https://vilnyi-gt-city.uz.ua/en/layout/2d04/
+- 2D05 · B2 · 1 · 34.11 · 4 · 1 · 1993457 · 44343 · https://vilnyi-gt-city.uz.ua/en/layout/2d05/
+- 2D06 · B2 · 2 · 60.62 · 4 · 1 · 3542754 · 78806 · https://vilnyi-gt-city.uz.ua/en/layout/2d06/
+- 2D07 · B2 · 1 · 27.82 · 4 · 1 · 1625856 · 36166 · https://vilnyi-gt-city.uz.ua/en/layout/2d07/
+- 2D08 · B2 · 1 · 27.29 · 4 · 1 · 1594882 · 35477 · https://vilnyi-gt-city.uz.ua/en/layout/2d08/
+- 2D09 · B2 · 1 · 26.96 · 4 · 1 · 1575596 · 35048 · https://vilnyi-gt-city.uz.ua/en/layout/2d09/
+- 2D10 · B2 · 1 · 26.32 · 4 · 1 · 1538193 · 34216 · https://vilnyi-gt-city.uz.ua/en/layout/2d10/
+- 2D11 · B2 · 1 · 40.39 · 4 · 1 · 2360472 · 52507 · https://vilnyi-gt-city.uz.ua/en/layout/2d11/
+- 2D12 · B2 · 1 · 29.12 · 4 · 1 · 1701831 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2d12/
+- 2D13 · B2 · 1 · 27.36 · 4 · 1 · 1598973 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2d13/
+- 2D14 · B2 · 1 · 27.45 · 4 · 1 · 1604233 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2d14/
+- 2E01 · B2 · 2 · 58.91 · 5–6 · 2 · 3442818 · 76583 · https://vilnyi-gt-city.uz.ua/en/layout/2e01/
+- 2E02 · B2 · 3 · 69.53 · 5–6 · 2 · 4063472 · 90389 · https://vilnyi-gt-city.uz.ua/en/layout/2e02/
+- 2E03 · B2 · 1 · 25.32 · 5–6 · 2 · 1479751 · 32916 · https://vilnyi-gt-city.uz.ua/en/layout/2e03/
+- 2E04 · B2 · 1 · 31.91 · 5–6 · 2 · 1864884 · 41483 · https://vilnyi-gt-city.uz.ua/en/layout/2e04/
+- 2E05 · B2 · 1 · 35.22 · 5–6 · 2 · 2058327 · 45786 · https://vilnyi-gt-city.uz.ua/en/layout/2e05/
+- 2E06 · B2 · 2 · 47.6 · 5–6 · 2 · 2781839 · 61880 · https://vilnyi-gt-city.uz.ua/en/layout/2e06/
+- 2E07 · B2 · 1 · 28.6 · 5–6 · 2 · 1671441 · 37180 · https://vilnyi-gt-city.uz.ua/en/layout/2e07/
+- 2E08 · B2 · 1 · 28.07 · 5–6 · 2 · 1640467 · 36491 · https://vilnyi-gt-city.uz.ua/en/layout/2e08/
+- 2E09 · B2 · 1 · 27.72 · 5–6 · 2 · 1620012 · 36036 · https://vilnyi-gt-city.uz.ua/en/layout/2e09/
+- 2E10 · B2 · 1 · 27.13 · 5–6 · 2 · 1585531 · 35269 · https://vilnyi-gt-city.uz.ua/en/layout/2e10/
+- 2E11 · B2 · 1 · 36.23 · 5–6 · 2 · 2117354 · 47099 · https://vilnyi-gt-city.uz.ua/en/layout/2e11/
+- 2E12 · B2 · 1 · 29.12 · 5–6 · 2 · 1701831 · 37856 · https://vilnyi-gt-city.uz.ua/en/layout/2e12/
+- 2E13 · B2 · 1 · 27.36 · 5–6 · 2 · 1598973 · 35568 · https://vilnyi-gt-city.uz.ua/en/layout/2e13/
+- 2E14 · B2 · 1 · 27.45 · 5–6 · 2 · 1604233 · 35685 · https://vilnyi-gt-city.uz.ua/en/layout/2e14/
+- 3A01 · B3 · 2 · 38.89 · 1 · 1 · 2272809 · 50557 · https://vilnyi-gt-city.uz.ua/en/layout/3a01/
+- 3A02 · B3 · 1 · 29.71 · 1 · 1 · 1736312 · 38623 · https://vilnyi-gt-city.uz.ua/en/layout/3a02/
+- 3A03 · B3 · 2 · 54.99 · 1 · 1 · 3213726 · 71487 · https://vilnyi-gt-city.uz.ua/en/layout/3a03/
+- 3A04 · B3 · 1 · 44.69 · 1 · 1 · 2611773 · 58097 · https://vilnyi-gt-city.uz.ua/en/layout/3a04/
+- 3B01 · B3 · 1 · 35.81 · 2 · 1 · 2092808 · 46553 · https://vilnyi-gt-city.uz.ua/en/layout/3b01/
+- 3B02 · B3 · 2 · 43.1 · 2 · 1 · 2518850 · 56030 · https://vilnyi-gt-city.uz.ua/en/layout/3b02/
+- 3B03 · B3 · 1 · 33.86 · 2 · 1 · 1978846 · 44018 · https://vilnyi-gt-city.uz.ua/en/layout/3b03/
+- 3B04 · B3 · 2 · 49.95 · 2 · 1 · 2919178 · 64935 · https://vilnyi-gt-city.uz.ua/en/layout/3b04/
+- 3B05 · B3 · 1 · 42.56 · 2 · 1 · 2487292 · 55328 · https://vilnyi-gt-city.uz.ua/en/layout/3b05/
+- 3C01 · B3 · 2 · 50.38 · 3 · 1 · 2944308 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3c01/
+- 3C02 · B3 · 2 · 53.06 · 3 · 1 · 3100933 · 68978 · https://vilnyi-gt-city.uz.ua/en/layout/3c02/
+- 3C03 · B3 · 1 · 27.17 · 3 · 1 · 1587869 · 35321 · https://vilnyi-gt-city.uz.ua/en/layout/3c03/
+- 3C04 · B3 · 1 · 42.51 · 3 · 1 · 2484369 · 55263 · https://vilnyi-gt-city.uz.ua/en/layout/3c04/
+- 3C05 · B3 · 1 · 35.81 · 3 · 1 · 2092808 · 46553 · https://vilnyi-gt-city.uz.ua/en/layout/3c05/
+- 3C06 · B3 · 2 · 43.1 · 3 · 1 · 2518850 · 56030 · https://vilnyi-gt-city.uz.ua/en/layout/3c06/
+- 3C07 · B3 · 1 · 33.86 · 3 · 1 · 1978846 · 44018 · https://vilnyi-gt-city.uz.ua/en/layout/3c07/
+- 3C08 · B3 · 2 · 49.95 · 3 · 1 · 2919178 · 64935 · https://vilnyi-gt-city.uz.ua/en/layout/3c08/
+- 3C09 · B3 · 1 · 42.61 · 3 · 1 · 2490214 · 55393 · https://vilnyi-gt-city.uz.ua/en/layout/3c09/
+- 3C10 · B3 · 2 · 58.19 · 3 · 1 · 3400740 · 75647 · https://vilnyi-gt-city.uz.ua/en/layout/3c10/
+- 3C11 · B3 · 1 · 40.28 · 3 · 1 · 2354044 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3c11/
+- 3D01 · B3 · 2 · 50.38 · 4–12 · 9 · 2944308 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3d01/
+- 3D02 · B3 · 2 · 46.47 · 4–12 · 9 · 2715800 · 60411 · https://vilnyi-gt-city.uz.ua/en/layout/3d02/
+- 3D03 · B3 · 1 · 27.48 · 4–12 · 9 · 1605986 · 35724 · https://vilnyi-gt-city.uz.ua/en/layout/3d03/
+- 3D04 · B3 · 1 · 40.11 · 4–12 · 9 · 2344109 · 52143 · https://vilnyi-gt-city.uz.ua/en/layout/3d04/
+- 3D05 · B3 · 1 · 35.81 · 4–12 · 9 · 2092808 · 46553 · https://vilnyi-gt-city.uz.ua/en/layout/3d05/
+- 3D06 · B3 · 2 · 43.1 · 4–12 · 9 · 2518850 · 56030 · https://vilnyi-gt-city.uz.ua/en/layout/3d06/
+- 3D07 · B3 · 1 · 33.86 · 4–12 · 9 · 1978846 · 44018 · https://vilnyi-gt-city.uz.ua/en/layout/3d07/
+- 3D08 · B3 · 2 · 49.95 · 4–12 · 9 · 2919178 · 64935 · https://vilnyi-gt-city.uz.ua/en/layout/3d08/
+- 3D09 · B3 · 1 · 41.66 · 4–12 · 9 · 2434694 · 54158 · https://vilnyi-gt-city.uz.ua/en/layout/3d09/
+- 3D10 · B3 · 2 · 56.9 · 4–12 · 9 · 3325350 · 73970 · https://vilnyi-gt-city.uz.ua/en/layout/3d10/
+- 3D11 · B3 · 1 · 40.28 · 4–12 · 9 · 2354044 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3d11/
+- 3E01 · B3 · 2 · 50.38 · 13 · 1 · 2944308 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3e01/
+- 3E02 · B3 · 2 · 46.94 · 13 · 1 · 2743267 · 61022 · https://vilnyi-gt-city.uz.ua/en/layout/3e02/
+- 3E03 · B3 · 1 · 27.46 · 13 · 1 · 1604817 · 35698 · https://vilnyi-gt-city.uz.ua/en/layout/3e03/
+- 3E04 · B3 · 1 · 40.11 · 13 · 1 · 2344109 · 52143 · https://vilnyi-gt-city.uz.ua/en/layout/3e04/
+- 3E05 · B3 · 2 · 76.19 · 13 · 1 · 4452696 · 99047 · https://vilnyi-gt-city.uz.ua/en/layout/3e05/
+- 3E06 · B3 · 2 · 76.89 · 13 · 1 · 4493605 · 99957 · https://vilnyi-gt-city.uz.ua/en/layout/3e06/
+- 3E07 · B3 · 2 · 56.62 · 13 · 1 · 3308986 · 73606 · https://vilnyi-gt-city.uz.ua/en/layout/3e07/
+- 3E08 · B3 · 1 · 40.28 · 13 · 1 · 2354044 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3e08/
+- 3F01 · B3 · 2 · 50.38 · 14–17 · 4 · 2944308 · 65494 · https://vilnyi-gt-city.uz.ua/en/layout/3f01/
+- 3F02 · B3 · 2 · 46.47 · 14–17 · 4 · 2715800 · 60411 · https://vilnyi-gt-city.uz.ua/en/layout/3f02/
+- 3F03 · B3 · 1 · 27.46 · 14–17 · 4 · 1604817 · 35698 · https://vilnyi-gt-city.uz.ua/en/layout/3f03/
+- 3F04 · B3 · 1 · 40.11 · 14–17 · 4 · 2344109 · 52143 · https://vilnyi-gt-city.uz.ua/en/layout/3f04/
+- 3F05 · B3 · 2 · 66.65 · 14–17 · 4 · 3895159 · 86645 · https://vilnyi-gt-city.uz.ua/en/layout/3f05/
+- 3F06 · B3 · 2 · 65.07 · 14–17 · 4 · 3802821 · 84591 · https://vilnyi-gt-city.uz.ua/en/layout/3f06/
+- 3F07 · B3 · 2 · 56.62 · 14–17 · 4 · 3308986 · 73606 · https://vilnyi-gt-city.uz.ua/en/layout/3f07/
+- 3F08 · B3 · 1 · 40.28 · 14–17 · 4 · 2354044 · 52364 · https://vilnyi-gt-city.uz.ua/en/layout/3f08/
+- 4A01 · B4 · 1 · 39.62 · 1 · 1 · 2315472 · 51506 · https://vilnyi-gt-city.uz.ua/en/layout/4a01/
+- 4A02 · B4 · 2 · 52.94 · 1 · 1 · 3093919 · 68822 · https://vilnyi-gt-city.uz.ua/en/layout/4a02/
+- 4A03 · B4 · 1 · 27.01 · 1 · 1 · 1578518 · 35113 · https://vilnyi-gt-city.uz.ua/en/layout/4a03/
+- 4A04 · B4 · 2 · 73.21 · 1 · 1 · 4278539 · 95173 · https://vilnyi-gt-city.uz.ua/en/layout/4a04/
+- 4A05 · B4 · 1 · 27.38 · 1 · 1 · 1600142 · 35594 · https://vilnyi-gt-city.uz.ua/en/layout/4a05/
+- 4B01 · B4 · 1 · 40.08 · 2–10 · 9 · 2342355 · 52104 · https://vilnyi-gt-city.uz.ua/en/layout/4b01/
+- 4B02 · B4 · 2 · 52.69 · 2–10 · 9 · 3079309 · 68497 · https://vilnyi-gt-city.uz.ua/en/layout/4b02/
+- 4B03 · B4 · 1 · 27.84 · 2–10 · 9 · 1627025 · 36192 · https://vilnyi-gt-city.uz.ua/en/layout/4b03/
+- 4B04 · B4 · 1 · 29.64 · 2–10 · 9 · 1732221 · 38532 · https://vilnyi-gt-city.uz.ua/en/layout/4b04/
+- 4B05 · B4 · 1 · 43.75 · 2–10 · 9 · 2556838 · 56875 · https://vilnyi-gt-city.uz.ua/en/layout/4b05/
+- 4B06 · B4 · 1 · 37.18 · 2–10 · 9 · 2172874 · 48334 · https://vilnyi-gt-city.uz.ua/en/layout/4b06/
+- 4B07 · B4 · 1 · 39.13 · 2–10 · 9 · 2286835 · 50869 · https://vilnyi-gt-city.uz.ua/en/layout/4b07/
+- 4B08 · B4 · 1 · 38.6 · 2–10 · 9 · 2255861 · 50180 · https://vilnyi-gt-city.uz.ua/en/layout/4b08/
+- 4B09 · B4 · 1 · 45.97 · 2–10 · 9 · 2686579 · 59761 · https://vilnyi-gt-city.uz.ua/en/layout/4b09/
+- 4B10 · B4 · 1 · 39.38 · 2–10 · 9 · 2301446 · 51194 · https://vilnyi-gt-city.uz.ua/en/layout/4b10/
+- 4B11 · B4 · 1 · 36.95 · 2–10 · 9 · 2159432 · 48035 · https://vilnyi-gt-city.uz.ua/en/layout/4b11/
+- 4B12 · B4 · 1 · 26.86 · 2–10 · 9 · 1569752 · 34918 · https://vilnyi-gt-city.uz.ua/en/layout/4b12/
 
 ## Nearby / Поруч (straight-line distance from the plot)
 - Bus stop · Hrushevskoho St / Зупинка «вул. Грушевського»: ≈72 m
