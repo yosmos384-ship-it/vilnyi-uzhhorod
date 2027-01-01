@@ -52,7 +52,10 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 // Ukrainian numeral agreement: 1, 21, 101 → one; 2–4, 22–24 → few; 0, 5–20, 11–14, 25… → many
 const plural = (n, one, few, many) => { const x = Math.abs(parseInt(String(n).replace(/\D/g, ''), 10)) || 0, d = x % 10, h = x % 100; return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many; };
 // {k|one|few|many} → the uk noun form that agrees with v[k]; {k|one|other} → singular only for 1 (other languages); the number itself is written separately as {k}
-const fill = (s, v = {}) => String(s).replace(/\{(\w+)\|([^{}|]+)\|([^{}|]+)\|([^{}|]+)\}/g, (m, k, a, b, c) => (v[k] !== undefined ? plural(v[k], a, b, c) : m)).replace(/\{(\w+)\|([^{}|]+)\|([^{}|]+)\}/g, (m, k, a, b) => (v[k] !== undefined ? (Number(v[k]) === 1 ? a : b) : m)).replace(/\{(\w+)\}(\.?)/g, (m, k, dot) => (v[k] !== undefined ? (String(v[k]).endsWith('.') ? String(v[k]) : v[k] + dot) : m));
+// Romanian numeral agreement: a count of 20+ whose last two digits are 00 or 20–99 takes «de» before the noun («462 de apartamente», «122 de planuri»); 1–19 and 101–119 do not («7 planuri», «113 apartamente»)
+const RO_DE_NOUN = /^\s(apartamente|apartament|planuri|etaje|fotografii|locuri|stații|rapoarte|luni|ani|camere|clădiri|minute|zile)\b/;
+const roDe = n => { const t = String(n); if (!/^\d{1,3}([.\u00a0\u202f ]\d{3})*$|^\d+$/.test(t)) return false; const x = parseInt(t.replace(/\D/g, ''), 10), h = x % 100; return x >= 20 && (h === 0 || h >= 20); };
+const fill = (s, v = {}, l) => String(s).replace(/\{(\w+)\|([^{}|]+)\|([^{}|]+)\|([^{}|]+)\}/g, (m, k, a, b, c) => (v[k] !== undefined ? plural(v[k], a, b, c) : m)).replace(/\{(\w+)\|([^{}|]+)\|([^{}|]+)\}/g, (m, k, a, b) => (v[k] !== undefined ? (Number(v[k]) === 1 ? a : b) : m)).replace(/\{(\w+)\}(\.?)/g, (m, k, dot, off, all) => (v[k] !== undefined ? (String(v[k]).endsWith('.') ? String(v[k]) : v[k] + (l === 'ro' && !dot && roDe(v[k]) && RO_DE_NOUN.test(all.slice(off + m.length)) ? ' de' : '') + dot) : m));
 const loc = l => S[l].locale.replace('_', '-');
 const nf2 = l => new Intl.NumberFormat(loc(l), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf = (l, d = 0) => new Intl.NumberFormat(loc(l), { maximumFractionDigits: d });
@@ -66,9 +69,9 @@ const monthTxt = (l, iso) => new Intl.DateTimeFormat(loc(l), { month: 'long', ye
 // «з {first}» needs the genitive month in uk («з липня 2023 р.»); other languages use the standalone form
 const UK_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
 const monthFromTxt = (l, iso) => (l === 'uk' ? `${UK_GEN[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)} р.` : monthTxt(l, iso));
-const T = (l, k, v) => fill(S[l][k] ?? k, v);
-const ui = (l, k, v) => fill(UI[l][k] ?? UI.en[k] ?? k, v);
-const st = (l, k, v) => fill(SITE[l][k] ?? SITE.en[k] ?? k, v);
+const T = (l, k, v) => fill(S[l][k] ?? k, v, l);
+const ui = (l, k, v) => fill(UI[l][k] ?? UI.en[k] ?? k, v, l);
+const st = (l, k, v) => fill(SITE[l][k] ?? SITE.en[k] ?? k, v, l);
 const qTxt = (l, d) => ui(l, 'delivery.q', { q: d.q, y: d.year });
 const ranges = nums => { const a = [...new Set(nums)].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(j > i ? `${a[i]}–${a[j]}` : `${a[i]}`); i = j; } return out.join(', '); };
 const slug = k => k.toLowerCase();
@@ -331,7 +334,7 @@ function pageHome(l) {
   b += `<h2>${esc(T(l, 'secLife'))}</h2><p>${esc(st(l, 'life.lead'))}</p><div class="grid2">${['market', 'playland', 'spa', 'parking', 'shelter', 'yard'].map(k => `<div><h3>${esc(st(l, `life.${k}.t`))}</h3><p>${esc(st(l, `life.${k}.d`))}${k === 'spa' ? faqA(l, 'pool') : k === 'shelter' ? faqA(l, 'shelter') : ''}</p></div>`).join('')}</div>`;
   b += `<h2>${esc(T(l, 'secTerms'))}</h2><p>${esc(st(l, 'terms.lead'))}</p><ul><li>${esc(st(l, 'terms.priceD', { usdM2: D.USD_PER_M2, rateDate: N.date }))}</li><li>${esc(st(l, 'terms.instD'))}</li><li>${esc(st(l, 'terms.discT'))}: ${esc(st(l, 'terms.discD'))}</li><li>${esc(st(l, 'terms.deliveryD'))}</li><li>${esc(st(l, 'terms.programs'))}</li></ul>` + guideLink(l);
   b += `<h2>${esc(T(l, 'secLocation'))}</h2><p>${esc(st(l, 'loc.lead'))}</p><ul>${[1, 2, 3, 4].map(i => `<li>${esc(st(l, `loc.pt${i}`))}</li>`).join('')}</ul><p><a href="${rel(l, 'location/')}">${esc(T(l, 'locGuideLink'))} →</a></p>`;
-  b += `<h2>${esc(T(l, 'secFaq'))}</h2><dl class="faq">${S[l].faq.slice(0, 5).map(([q, a]) => `<dt>${esc(fill(q, N))}</dt><dd>${esc(fill(a, N))}</dd>`).join('')}</dl><p><a href="${rel(l, 'faq/')}">${esc(S[l].nav.faq)} →</a> · <a href="${rel(l, 'facts/')}">${esc(S[l].nav.facts)} →</a></p>`;
+  b += `<h2>${esc(T(l, 'secFaq'))}</h2><dl class="faq">${S[l].faq.slice(0, 5).map(([q, a]) => `<dt>${esc(fill(q, N, l))}</dt><dd>${esc(fill(a, N, l))}</dd>`).join('')}</dl><p><a href="${rel(l, 'faq/')}">${esc(S[l].nav.faq)} →</a> · <a href="${rel(l, 'facts/')}">${esc(S[l].nav.facts)} →</a></p>`;
   addPage(l, '', p, b);
 }
 
@@ -512,7 +515,7 @@ function pageParking(l) {
 function pageFaq(l) {
   const N = nums(l), p = { title: T(l, 'faqTitle'), desc: T(l, 'faqDesc'), h1: T(l, 'faqH1'), og: 'home', section: 'faq', crumbs: crumb(l, [S[l].nav.faq, rel(l, 'faq/')]) };
   p.canonical = url(l, 'faq/');
-  const qa = S[l].faq.map(([q, a, id]) => [fill(q, N), fill(a, N), id]);
+  const qa = S[l].faq.map(([q, a, id]) => [fill(q, N, l), fill(a, N, l), id]);
   p.ld = graph(l, p, [], 'FAQPage');
   const wp = p.ld['@graph'].find(n => n['@type'] === 'FAQPage');
   wp.mainEntity = qa.map(([q, a, id]) => ({ '@type': 'Question', name: q, url: `${p.canonical}#${id}`, acceptedAnswer: { '@type': 'Answer', text: a } }));
@@ -570,13 +573,13 @@ function pageFacts(l) {
 // <lang>/guide/ — how to buy: price, payment, discounts, єОселя, documents, dates, steps (only facts already on the site)
 function pageGuide(l) {
   const N = nums(l), G = S[l].guide, key = 'guide/';
-  const p = { title: G.title, desc: fill(G.desc, N), h1: G.h1, og: 'home', section: 'guide', crumbs: crumb(l, [G.nav, rel(l, key)]) };
+  const p = { title: G.title, desc: fill(G.desc, N, l), h1: G.h1, og: 'home', section: 'guide', crumbs: crumb(l, [G.nav, rel(l, key)]) };
   p.canonical = url(l, key); p.ld = graph(l, p, []);
   const more = (k, txt) => `<p><a href="${rel(l, k)}">${esc(txt)} →</a></p>`;
   const row = (k, vv) => `<div><dt>${esc(k)}</dt><dd>${vv}</dd></div>`;
   const stepLinks = [`<a href="${rel(l, 'apartments/')}">${esc(S[l].nav.apartments)}</a> · <a href="${appHref(l, '#finder')}">${esc(T(l, 'open3d'))}</a>`, `<a href="${rel(l, 'contacts/')}">${esc(S[l].nav.contacts)}</a>`, '', `<a href="${rel(l, 'facts/')}">${esc(S[l].nav.facts)}</a>`, ''];
-  let b = `<h1>${esc(p.h1)}</h1><p class="lead">${esc(fill(G.lead, N))}</p>`;
-  b += `<h2>${esc(G.hSteps)}</h2><ol>${G.steps.map((s, i) => `<li>${esc(fill(s, N))}${stepLinks[i] ? ` (${stepLinks[i]})` : ''}</li>`).join('')}</ol>`;
+  let b = `<h1>${esc(p.h1)}</h1><p class="lead">${esc(fill(G.lead, N, l))}</p>`;
+  b += `<h2>${esc(G.hSteps)}</h2><ol>${G.steps.map((s, i) => `<li>${esc(fill(s, N, l))}${stepLinks[i] ? ` (${stepLinks[i]})` : ''}</li>`).join('')}</ol>`;
   b += `<h2>${esc(G.hPrice)}</h2><p>${esc(st(l, 'terms.priceD', { usdM2: D.USD_PER_M2, rateDate: N.date }).replace(/\.\.$/, '.'))}</p>`
     + `<ul><li>${esc(T(l, 'fPrice'))}: ${esc(T(l, 'fPriceV', N))}</li><li>${esc(T(l, 'fFrom'))}: ${esc(`${S[l].roomsShort[1]} ${N.p1}; ${S[l].roomsShort[2]} ${N.p2}; ${S[l].roomsShort[3]} ${N.p3}`)}</li><li>${esc(T(l, 'fFinish'))}: ${esc(T(l, 'fFinishV'))}</li></ul>`
     + more('apartments/', S[l].nav.apartments);
@@ -631,7 +634,7 @@ function llmsFull() {
     const N = nums(l);
     s += `## ${l === 'uk' ? 'Факти' : 'Facts'}\n${factRows(l).map(([k, v]) => `- ${k}: ${v}`).join('\n')}\n\n`;
     s += `## ${l === 'uk' ? 'Будинки' : 'Buildings'}\n${B_IDS.map(b => { const B = BLD[b], us = D.UNITS.filter(u => u.building === b); return `- ${T(l, 'building', { n: B.no })}: ${B.floors} ${T(l, 'floors').toLowerCase()}, ${us.length} (${mixTxt(l, us)}); ${T(l, 'kDelivery')}: ${qTxt(l, B.delivery)}; ${statusTxt(l, b)} (${dateTxt(l, B.statusDate)}) — ${url(l, `building-${B.no}/`)}`; }).join('\n')}\n\n`;
-    s += `## ${l === 'uk' ? 'Питання та відповіді' : 'Questions and answers'}\n${S[l].faq.map(([q, a, id]) => `### ${fill(q, N)}\n${fill(a, N)}\n${url(l, 'faq/')}#${id}`).join('\n\n')}\n\n`;
+    s += `## ${l === 'uk' ? 'Питання та відповіді' : 'Questions and answers'}\n${S[l].faq.map(([q, a, id]) => `### ${fill(q, N, l)}\n${fill(a, N, l)}\n${url(l, 'faq/')}#${id}`).join('\n\n')}\n\n`;
   }
   s += `## Layouts / Планування (key · building · rooms · total m² · floors · apartments · price UAH · price USD · page)\n`;
   for (const t of TYPES) { const us = unitsOf(t.key); s += `- ${t.key} · B${D.BUILDINGS[t.building].no} · ${t.rooms} · ${t.total} · ${ranges(us.map(u => u.floor))} · ${us.length} · ${us[0].price} · ${us[0].usd} · ${url('en', `layout/${slug(t.key)}/`)}\n`; }
